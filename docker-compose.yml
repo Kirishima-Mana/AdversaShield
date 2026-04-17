@@ -1,0 +1,16 @@
+# AdversaShield Docker Compose 配置
+version: "3.8"
+
+services:
+  adversashield:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: adversashield:latest
+    container_name: adversashield
+    volumes:
+      - ./outputs:/outputs
+    # 运行攻击演示
+    command: ["attack", "-m", "fgsm", "-e", "0.03", "-n", "5", "-o", "/outputs"]
+    # 运行基准评测
+    # command: ["benchmark", "-a", "fgsm,pgd", "-d", "purification,feature_squeeze", "-o", "/outputs/results.json"]
